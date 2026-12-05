@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Design your own ita bag with a choice of bag shape, color, layout, and cute accessories."
+    />
+    <title>Ita Bag Planner</title>
+    <link rel="stylesheet" href="home.css" />
+    <link rel="stylesheet" href="ita-bag-planner.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Gaegu&family=Jua&display=swap"
+      rel="stylesheet"
+    />
+    <script src="script.js" defer></script>
+    <script src="ita-bag-planner.js" defer></script>
+    <link rel="icon" type="image/gif" href="favicon.gif" />
+  </head>
+  <body>
+    <div class="header"></div>
+    <nav class="navbar" aria-label="Main navigation">
+      <a href="/manyodev/">Projects</a>
+      <a href="academics">Academics</a>
+      <a href="blog" class="active">Blog</a>
+    </nav>
+    <main class="ita-planner">
+      <header class="atelier-heading">
+        <p class="atelier-kicker">✿ the little bag workshop ✿</p>
+        <h1>Ita Bag Planner</h1>
+        <p class="atelier-intro">
+          Choose your bag, fill the window, and add cute details inside and
+          outside.
+        </p>
+      </header>
+
+      <div class="customizer">
+        <section class="preview-panel" aria-labelledby="preview-title">
+          <div class="panel-heading">
+            <div>
+              <p class="panel-kicker">YOUR MASTERPIECE</p>
+              <h2 id="preview-title">Bag preview</h2>
+            </div>
+            <span class="item-count" id="item-count">0 items</span>
+          </div>
+
+          <div
+            class="preview-style-control"
+            role="group"
+            aria-label="Bag preview style"
+          >
+            <span>Preview:</span>
+            <button
+              class="preview-style-choice is-selected"
+              type="button"
+              data-render-style="illustrated"
+              aria-pressed="true"
+            >
+              Illustrated
+            </button>
+            <button
+              class="preview-style-choice"
+              type="button"
+              data-render-style="classic"
+              aria-pressed="false"
+            >
+              Classic
+            </button>
+          </div>
+          <div class="preview-stage">
+            <div
+              class="bag"
+              id="bag"
+              data-shape="tote"
+              data-layout="classic"
+              data-window-count="1"
+              data-render-style="illustrated"
+              aria-label="Your pink tote bag"
+            >
+              <img
+                class="bag-art"
+                src="ita_bag_assets/tote.png"
+                alt=""
+                aria-hidden="true"
+              />
+              <div class="bag-art-tint" aria-hidden="true"></div>
+              <div class="bag-strap" aria-hidden="true"></div>
+              <div class="bag-handle" aria-hidden="true"></div>
+              <div class="bag-body" id="bag-body">
+                <div
+                  class="bag-window is-selected"
+                  id="bag-window"
+                  data-window-id="1"
+                  data-window-shape="rectangle"
+                  data-tint="clear"
+                  data-position="full"
+                  aria-label="Clear rectangular display window"
+                >
+                  <div class="decorations" id="decorations"></div>
+                  <button
+                    class="window-move-handle"
+                    type="button"
+                    aria-label="Move window 1. Drag or use arrow keys to rearrange."
+                    aria-describedby="resize-help"
+                  >
+                    <i
+                      class="fa-solid fa-arrows-up-down-left-right"
+                      aria-hidden="true"
+                    ></i>
+                  </button>
+                  <button
+                    class="window-resize-handle"
+                    type="button"
+                    aria-label="Resize window 1. Drag or use arrow keys to resize."
+                    aria-describedby="resize-help"
+                  ></button>
+                </div>
+              </div>
+              <div
+                class="bag-exterior"
+                id="bag-exterior"
+                role="group"
+                aria-label="Outside bag accessories"
+              ></div>
+            </div>
+            <p class="preview-hint" id="resize-help">
+              <i class="fa-solid fa-hand-pointer" aria-hidden="true"></i>
+              Drag a window's move handle to rearrange it, or use its resize
+              handle to resize it.
+            </p>
+          </div>
+
+          <div class="preview-footer">
+            <span
+              ><i class="fa-solid fa-heart" aria-hidden="true"></i> Made by
+              you</span
+            >
+            <button
+              class="text-button"
+              id="export-image"
+              type="button"
+              title="Download a scalable SVG image of your bag"
+              aria-label="Export SVG image of bag"
+            >
+              Export SVG
+            </button>
+            <button class="text-button" id="clear-bag" type="button">
+              Clear all accessories
+            </button>
+          </div>
+        </section>
+
+        <section class="controls-panel" aria-label="Bag customization controls">
+          <fieldset class="control-group">
+            <legend><span class="step-number">01</span> Choose a shape</legend>
+            <div class="choice-row shape-choices">
+              <button
+                class="choice-button shape-choice is-selected"
+                type="button"
+                data-shape="tote"
+                aria-pressed="true"
+              >
+                <img
+                  class="shape-choice-art"
+                  src="ita_bag_assets/tote.png"
+                  alt=""
+                  aria-hidden="true"
+                />
+                <span>Tote</span>
+              </button>
+              <button
+                class="choice-button shape-choice"
+                type="button"
+                data-shape="backpack"
+                aria-pressed="false"
+              >
+                <img
+                  class="shape-choice-art"
+                  src="ita_bag_assets/backpack.png"
+                  alt=""
+                  aria-hidden="true"
+                />
+                <span>Mini backpack</span>
+              </button>
+              <button
+                class="choice-button shape-choice"
+                type="button"
+                data-shape="crossbody"
+                aria-pressed="false"
+              >
+                <img
+                  class="shape-choice-art"
+                  src="ita_bag_assets/crossbody.png"
+                  alt=""
+                  aria-hidden="true"
+                />
+                <span>Crossbody</span>
+              </button>
+              <button
+                class="choice-button shape-choice"
+                type="button"
+                data-shape="bucket"
+                aria-pressed="false"
+              >
+                <img
+                  class="shape-choice-art"
+                  src="ita_bag_assets/bucket.png"
+                  alt=""
+                  aria-hidden="true"
+                />
+                <span>Bucket bag</span>
+              </button>
+              <button
+                class="choice-button shape-choice"
+                type="button"
+                data-shape="satchel"
+                aria-pressed="false"
+              >
+                <img
+                  class="shape-choice-art"
+                  src="ita_bag_assets/satchel.png"
+                  alt=""
+                  aria-hidden="true"
+                />
+                <span>Satchel</span>
+              </button>
+              <button
+                class="choice-button shape-choice"
+                type="button"
+                data-shape="crescent"
+                aria-pressed="false"
+              >
+                <img
+                  class="shape-choice-art"
+                  src="ita_bag_assets/crescent.png"
+                  alt=""
+                  aria-hidden="true"
+                />
+                <span>Crescent</span>
+              </button>
+            </div>
+          </fieldset>
+
+          <fieldset class="control-group">
+            <legend><span class="step-number">02</span> Pick a color</legend>
+            <div class="color-row" aria-label="Bag color presets">
+              <button
+                class="color-swatch is-selected"
+                type="button"
+                data-color="#f3a6bd"
+                aria-label="Strawberry pink"
+                aria-pressed="true"
+                style="--swatch-color: #f3a6bd"
+              ></button>
+              <button
+                class="color-swatch"
+                type="button"
+                data-color="#b9d6c3"
+                aria-label="Matcha green"
+                aria-pressed="false"
+                style="--swatch-color: #b9d6c3"
+              ></button>
+              <button
+                class="color-swatch"
+                type="button"
+                data-color="#c5b6df"
+                aria-label="Lavender"
+                aria-pressed="false"
+                style="--swatch-color: #c5b6df"
+              ></button>
+              <button
+                class="color-swatch"
+                type="button"
+                data-color="#8ebbd2"
+                aria-label="Sky blue"
+                aria-pressed="false"
+                style="--swatch-color: #8ebbd2"
+              ></button>
+              <button
+                class="color-swatch"
+                type="button"
+                data-color="#f0d7a4"
+                aria-label="Butter yellow"
+                aria-pressed="false"
+                style="--swatch-color: #f0d7a4"
+              ></button>
+              <label class="custom-color">
+                <input id="custom-color" type="color" value="#f3a6bd" />
+                <span>Custom</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="control-group">
+            <legend>
+              <span class="step-number">03</span> Customize the window
+            </legend>
+            <div class="window-manager">
+              <div
+                class="window-tabs"
+                id="window-tabs"
+                role="group"
+                aria-label="Select a bag window"
+              >
+                <button
+                  class="window-tab is-selected"
+                  type="button"
+                  data-window-id="1"
+                  aria-pressed="true"
+                >
+                  Window 1
+                </button>
+              </div>
+              <div class="window-manager-actions">
+                <button class="window-action" id="add-window" type="button">
+                  <i class="fa-solid fa-plus" aria-hidden="true"></i> Add window
+                </button>
+                <button
+                  class="window-action window-remove"
+                  id="remove-window"
+                  type="button"
+                  disabled
+                >
+                  Remove selected
+                </button>
+              </div>
+            </div>
+            <p class="control-note">
+              Select a window to edit it. Each window can have its own shape and
+              tint. Add up to four. Drag its move and resize handles, or focus
+              either handle and use arrow keys. Adding or removing a window
+              restores the automatic layout.
+            </p>
+            <p class="window-control-label">Window shape</p>
+            <div class="choice-row window-shape-choices">
+              <button
+                class="choice-button window-shape-choice is-selected"
+                type="button"
+                data-window-shape="rectangle"
+                aria-pressed="true"
+              >
+                <span
+                  class="window-shape-icon window-shape-icon-rectangle"
+                  aria-hidden="true"
+                ></span>
+                <span>Classic</span>
+              </button>
+              <button
+                class="choice-button window-shape-choice"
+                type="button"
+                data-window-shape="heart"
+                aria-pressed="false"
+              >
+                <span
+                  class="window-shape-icon window-shape-icon-heart"
+                  aria-hidden="true"
+                ></span>
+                <span>Heart</span>
+              </button>
+              <button
+                class="choice-button window-shape-choice"
+                type="button"
+                data-window-shape="round"
+                aria-pressed="false"
+              >
+                <span
+                  class="window-shape-icon window-shape-icon-round"
+                  aria-hidden="true"
+                ></span>
+                <span>Round</span>
+              </button>
+            </div>
+            <p class="window-control-label">Vinyl tint</p>
+            <div class="color-row window-tint-choices" aria-label="Vinyl tint">
+              <button
+                class="color-swatch window-tint-choice is-selected"
+                type="button"
+                data-tint="clear"
+                aria-label="Clear vinyl"
+                aria-pressed="true"
+                style="--swatch-color: #ffffff"
+              ></button>
+              <button
+                class="color-swatch window-tint-choice"
+                type="button"
+                data-tint="rose"
+                aria-label="Rose vinyl"
+                aria-pressed="false"
+                style="--swatch-color: #f0abc2"
+              ></button>
+              <button
+                class="color-swatch window-tint-choice"
+                type="button"
+                data-tint="lilac"
+                aria-label="Lilac vinyl"
+                aria-pressed="false"
+                style="--swatch-color: #c8b7e5"
+              ></button>
+            </div>
+          </fieldset>
+
+          <fieldset class="control-group">
+            <legend><span class="step-number">04</span> Set your layout</legend>
+            <div class="choice-row layout-choices">
+              <button
+                class="choice-button layout-choice is-selected"
+                type="button"
+                data-layout="classic"
+                aria-pressed="true"
+              >
+                <span
+                  class="layout-preview layout-preview-classic"
+                  aria-hidden="true"
+                >
+                  <i></i><i></i><i></i>
+                </span>
+                <span>Classic</span>
+              </button>
+              <button
+                class="choice-button layout-choice"
+                type="button"
+                data-layout="grid"
+                aria-pressed="false"
+              >
+                <span
+                  class="layout-preview layout-preview-grid"
+                  aria-hidden="true"
+                >
+                  <i></i><i></i><i></i><i></i>
+                </span>
+                <span>Neat grid</span>
+              </button>
+              <button
+                class="choice-button layout-choice"
+                type="button"
+                data-layout="collage"
+                aria-pressed="false"
+              >
+                <span
+                  class="layout-preview layout-preview-collage"
+                  aria-hidden="true"
+                >
+                  <i></i><i></i><i></i>
+                </span>
+                <span>Collage</span>
+              </button>
+            </div>
+          </fieldset>
+
+          <fieldset class="control-group accessory-group">
+            <legend>
+              <span class="step-number">05</span> Add your treasures
+            </legend>
+            <div
+              class="category-tabs"
+              role="group"
+              aria-label="Decoration category"
+            >
+              <button
+                class="category-tab is-selected"
+                type="button"
+                data-category="pins"
+                aria-pressed="true"
+              >
+                Pins
+              </button>
+              <button
+                class="category-tab"
+                type="button"
+                data-category="photocards"
+                aria-pressed="false"
+              >
+                Photocards
+              </button>
+              <button
+                class="category-tab"
+                type="button"
+                data-category="plushies"
+                aria-pressed="false"
+              >
+                Plushies
+              </button>
+              <button
+                class="category-tab"
+                type="button"
+                data-category="charms"
+                aria-pressed="false"
+              >
+                Charms
+              </button>
+              <button
+                class="category-tab"
+                type="button"
+                data-category="extras"
+                aria-pressed="false"
+              >
+                Extras
+              </button>
+            </div>
+            <div
+              class="accessory-options"
+              id="accessory-options"
+              aria-label="Available decorations"
+            ></div>
+            <p class="control-note">
+              Tap an item to add it. Drag decorations between windows and use
+              each corner handle to resize.
+            </p>
+          </fieldset>
+          <fieldset class="control-group accessory-group exterior-group">
+            <legend>
+              <span class="step-number">06</span> Add outside accessories
+            </legend>
+            <div
+              class="category-tabs"
+              role="group"
+              aria-label="Outside accessory category"
+            >
+              <button
+                class="category-tab exterior-category-tab is-selected"
+                type="button"
+                data-exterior-category="keychains"
+                aria-pressed="true"
+              >
+                Keychains
+              </button>
+              <button
+                class="category-tab exterior-category-tab"
+                type="button"
+                data-exterior-category="ears"
+                aria-pressed="false"
+              >
+                Ears
+              </button>
+              <button
+                class="category-tab exterior-category-tab"
+                type="button"
+                data-exterior-category="wings"
+                aria-pressed="false"
+              >
+                Wings
+              </button>
+            </div>
+            <div
+              class="accessory-options"
+              id="exterior-accessory-options"
+              aria-label="Available outside accessories"
+            ></div>
+            <p class="control-note">
+              Add removable details to the outside of your bag.
+            </p>
+          </fieldset>
+          <p class="sr-only" id="planner-status" aria-live="polite"></p>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

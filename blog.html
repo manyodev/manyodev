@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blog</title>
+    <link rel="stylesheet" href="home.css" />
+    <link rel="stylesheet" href="css/blog.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Gaegu&family=Jua&display=swap"
+      rel="stylesheet"
+    />
+    <script src="script.js" defer></script>
+    <link rel="icon" type="image/gif" href="favicon.gif" />
+  </head>
+  <body>
+    <div class="header"></div>
+    <div class="navbar">
+      <a href="/manyodev/">Projects</a>
+      <a href="academics">Academics</a>
+      <a href="blog" class="active">Blog</a>
+    </div>
+    <main>
+      <div class="blog-desktop">
+        <section class="window blog-profile">
+          <div class="window-header">
+            <h1 class="window-text">Manyo's Blog</h1>
+            <button
+              class="window-button"
+              type="button"
+              aria-label="Favorite blog"
+            >
+              <i class="fa-solid fa-heart"></i>
+            </button>
+          </div>
+          <div class="window-content">
+            <p class="blog-name">
+              Manyo | 마녀
+              <button
+                id="pronounce-manyo"
+                type="button"
+                aria-label="Pronounce Manyo"
+              >
+                <i class="fa-solid fa-volume-off"></i>
+              </button>
+            </p>
+            <p class="blog-intro">
+              My alias is inspired by my interest in Sailor Moon and K-pop. The
+              earliest magical girls were directly inspired by witches, and
+              "Witch" in Korean is "마녀" (Manyeo). My pfp is Chibiusa, aka Sailor
+              Moon's daughter.
+            </p>
+          </div>
+        </section>
+
+        <aside class="window blog-about">
+          <div class="window-header">
+            <div class="window-text">About Manyo</div>
+            <button
+              class="window-button"
+              type="button"
+              aria-label="Favorite about window"
+            >
+              <i class="fa-solid fa-heart"></i>
+            </button>
+          </div>
+          <div class="window-content">
+            <div class="socials">
+              <a
+                href="https://github.com/manyodev"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><img src="GitHub.gif" alt="GitHub"
+              /></a>
+              <a
+                href="https://www.instagram.com/manyodev/"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><img src="Instagram.gif" alt="Instagram"
+              /></a>
+              <a
+                href="https://www.linkedin.com/in/manyodev/"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><img src="linkedin.gif" alt="LinkedIn"
+              /></a>
+            </div>
+            <div class="blog-palette" aria-label="Site color palette">
+              <div
+                class="color pfp"
+                data-copy="manyodev@outlook.com"
+                role="button"
+                tabindex="0"
+                aria-label="Copy email address"
+              ></div>
+              <div
+                class="color text"
+                data-copy="#ffffff"
+                role="button"
+                tabindex="0"
+                aria-label="Copy text color #ffffff"
+              >
+                <span class="color-name">Text</span>
+                <span class="color-code">#ffffff</span>
+              </div>
+              <div
+                class="color background"
+                data-copy="#000000"
+                role="button"
+                tabindex="0"
+                aria-label="Copy background color #000000"
+              >
+                <span class="color-name">Background</span>
+                <span class="color-code">#000000</span>
+              </div>
+              <div
+                class="color primary"
+                data-copy="#f4cddd"
+                role="button"
+                tabindex="0"
+                aria-label="Copy primary color #f4cddd"
+              >
+                <span class="color-name">Primary</span>
+                <span class="color-code">#f4cddd</span>
+              </div>
+              <div
+                class="color secondary"
+                data-copy="#bba0bb"
+                role="button"
+                tabindex="0"
+                aria-label="Copy secondary color #bba0bb"
+              >
+                <span class="color-name">Secondary</span>
+                <span class="color-code">#bba0bb</span>
+              </div>
+              <div
+                class="color accent"
+                data-copy="#be93a4"
+                role="button"
+                tabindex="0"
+                aria-label="Copy accent color #be93a4"
+              >
+                <span class="color-name">Accent</span>
+                <span class="color-code">#be93a4</span>
+              </div>
+            </div>
+            <div id="copy-tooltip" role="status" aria-live="polite"></div>
+          </div>
+        </aside>
+
+        <section class="window blog-posts" aria-labelledby="latest-posts">
+          <div class="window-header">
+            <h2 class="window-text" id="latest-posts">Latest Posts</h2>
+            <button
+              class="window-button"
+              type="button"
+              aria-label="Favorite posts window"
+            >
+              <i class="fa-solid fa-heart"></i>
+            </button>
+          </div>
+          <div class="window-content">
+            <div class="blog-post-list" aria-label="Blog posts">
+              <a href="stray-kids" class="blog-post">
+                <span class="blog-post-title">Stray Kids</span>
+                <img src="skz.jpeg" alt="Stray Kids" />
+                <time datetime="2026-11-22">2026-11-21</time>
+              </a>
+              <a href="ita-bag-planner.html" class="blog-post">
+                <span class="blog-post-title">Ita bag planner</span>
+                <img src="chibiusa-manga.jpg" alt="Chibiusa Manga" />
+                <time datetime="2026-12-03">2026-12-5</time>
+              </a>
+            </div>
+          </div>
+        </section>
+      </div>
+      <footer class="blog-dock">
+        <i class="fa-solid fa-heart" aria-hidden="true"></i>
+        <p>This is my personal site where I post whatever I want. Hint: you can drag windows.</p>
+      </footer>
+    </main>
+    <script>
+      const copyTooltip = document.querySelector("#copy-tooltip");
+      let tooltipTimeout;
+
+      document
+        .querySelectorAll(".blog-palette .color[data-copy]")
+        .forEach((color) => {
+          const copyText = async () => {
+            try {
+              await navigator.clipboard.writeText(color.dataset.copy);
+              copyTooltip.textContent = `Copied ${color.dataset.copy} to clipboard!`;
+            } catch (error) {
+              copyTooltip.textContent = "Could not copy to clipboard";
+            }
+
+            copyTooltip.classList.add("visible");
+            clearTimeout(tooltipTimeout);
+            tooltipTimeout = setTimeout(() => {
+              copyTooltip.classList.remove("visible");
+            }, 2000);
+          };
+
+          color.addEventListener("click", copyText);
+          color.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              copyText();
+            }
+          });
+        });
+    </script>
+  </body>
+</html>
