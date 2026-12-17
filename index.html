@@ -15,7 +15,7 @@
       href="https://fonts.googleapis.com/css2?family=Gaegu&family=Jua&display=swap"
       rel="stylesheet"
     />
-    <script src="script.js" defer></script>
+    <script src="/script.js" defer></script>
     <link rel="icon" type="image/gif" href="favicon.gif" />
   </head>
   <body>
@@ -29,48 +29,59 @@
         <div class="screen" id="menuScreen">
           <div
           class="color pfp"
-          data-copy="manyodev@outlook.com"
-          role="button"
-          tabindex="0"
-          aria-label="Copy email"
-        ></div><div id="copy-tooltip" role="status" aria-live="polite"></div><div class="name">Manyo</div><p>Frontend Web Developer & Computer Science Junior</p>
+        ></div><div class="name">Manyo</div><p>Frontend Web Developer & Computer Science Junior</p>
+        <div class="homeNav">
+  <div class="tooltip">
+  <input type="text" value="manyodev@outlook.com" id="email">
+    <button id="email-button"><span class="tooltiptext" id="myTooltip">Copy Email</span><i class="fa-solid fas fa-envelope"></i></button></div>
+          <a href="https://github.com/manyodev" target="_blank"><i class="fa-solid fab fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/manyodev/" target="_blank"><i class="fa-solid fab fab fa-linkedin"></i></a></div>
+        
         </div>
         <!-- Game 1-->
         <div class="screen hide" id="game1Scene">
-          <button id="toMenu" class="back-button"><i class="fa-solid fa-arrow-left"></i></button>
+         
           <a href="https://skzpd.com/src/index.html" target="_blank"
             ><img src="images/skzpdPreview.png"
           /></a>
           <p>
-            <b>SKZPD (Stray Kids Photocard Database)</b> is a passion project
-            born from my hobby of collecting photocards (collectible items in
-            K-Pop). While looking for online sources to cross-reference my
-            physical collection with, I thought "I wish something that made this
-            easier existed". I realized that it could exist and that I could
-            make it myself.
+            <b>SKZPD (Stray Kids Photocard Database)</b> is an archive of collectibles, mainly photocards, for the band Stray Kids.
           </p>
+          <div class="gameNav">
+            <button id="toMenu"><i class="fa-solid fas fa-home"></i></button>
+ <a href="https://github.com/manyodev/SKZPD" target="_blank"><i class="fa-solid fab fa-github"></i></a>
+ <a href="https://skzpd.com/src/index.html" target="_blank"
+            ><i class="fa-solid fa-up-right-from-square"></i></a>
+</div>          
         </div>
         <!-- Game 2-->
         <div class="screen hide" id="game2Scene">
-          <button id="toMenu2" class="back-button"><i class="fa-solid fa-arrow-left"></i></button>
+         
           <a href="https://manyodev.github.io/HalliGalli/" target="_blank"
-            ><img src="images/HalliGalli.png"
-          /></a>
+            ><video autoplay muted loop src="cs50p.mp4"></video></a>
 
           <p>
-            My final project for Harvard's CS50P (CS50's Introduction to
-            Programming with Python), is a recreation of <b>Halli Galli</b>, a
-            classic Korean card game. The 100% python code is on my GitHub! You
-            can click above to play a live demo on the web.
-          </p>
+            My final project for Harvard's CS50p is a recreation of <b>Halli Galli</b>, a
+            fast-paced card game.
+                    <div class="gameNav">
+            <button id="toMenu"><i class="fa-solid fas fa-home"></i></button>
+ <a href="https://github.com/manyodev/HalliGalli" target="_blank"><i class="fa-solid fab fa-github"></i></a>
+ <a href="https://manyodev.github.io/HalliGalli/" target="_blank"
+            ><i class="fa-solid fa-up-right-from-square"></i></a>
+</div> 
         </div>
         <!-- Game 3-->
         <div class="screen hide" id="game3Scene">
-          <button id="toMenu3" class="back-button"><i class="fa-solid fa-arrow-left"></i></button>
         <a href="https://manyodev.github.io/skz-recommender/" target="_blank"
             ><img src="skz.jpeg"
-          /></a>Ultilizing the itunes api to reccomend the user songs based on inputted options.
+          /></a>Ultilizing the itunes api to reccomend Stray Kids songs based on user input.                   <div class="gameNav">
+            <button id="toMenu"><i class="fa-solid fas fa-home"></i></button>
+ <a href="https://github.com/manyodev/skz-recommender" target="_blank"><i class="fa-solid fab fa-github"></i></a>
+ <a href="https://manyodev.github.io/skz-recommender/" target="_blank"
+            ><i class="fa-solid fa-up-right-from-square"></i></a>
+</div> 
         </div>
+        
         <!-- Game 4-->
         <div class="screen hide" id="game4Scene">
           <button id="toMenu4" class="back-button"><i class="fa-solid fa-arrow-left"></i></button>
@@ -99,7 +110,7 @@
           </button>
           <button class="slot" style="grid-area: slot-3" id="game3">
           
-          </button>
+          </button><!-- WIP 
           <button class="slot" style="grid-area: slot-4" id="game4">
           
           </button>
@@ -108,7 +119,7 @@
           </button>
           <button class="slot" style="grid-area: slot-6" id="game6">
             (Coming Soon...)
-          </button>
+          </button>-->
         </div>
         <div class="techstack">
           <i class="fa-brands fa-html5" style="grid-area: html5"></i>
@@ -122,36 +133,6 @@
             src="images/cppHover.png"
           />
         </div>
-      </div></main></div>    <script>
-      const copyTooltip = document.querySelector("#copy-tooltip");
-      let tooltipTimeout;
-
-      document
-        .querySelectorAll(".color[data-copy]")
-        .forEach((color) => {
-          const copyText = async () => {
-            try {
-              await navigator.clipboard.writeText(color.dataset.copy);
-              copyTooltip.textContent = `Copied ${color.dataset.copy} to clipboard!`;
-              copyTooltip.classList.add("visible");
-              clearTimeout(tooltipTimeout);
-              tooltipTimeout = setTimeout(() => {
-                copyTooltip.classList.remove("visible");
-              }, 2000);
-            } catch (error) {
-              copyTooltip.textContent = "Could not copy to clipboard";
-              copyTooltip.classList.add("visible");
-            }
-          };
-
-          color.addEventListener("click", copyText);
-          color.addEventListener("keydown", (event) => {
-            if (event.key === "Enter" || event.key === " ") {
-              event.preventDefault();
-              copyText();
-            }
-          });
-        });
-    </script>
+      </div></main></div>
   </body>
 </html>

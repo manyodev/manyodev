@@ -148,7 +148,8 @@ small {
   border-top: 25px solid var(--primary);
   border-bottom: 5px solid var(--primary);
 }
-.screen > img {
+.screen > img,
+.screen > video {
   width: auto;
   height: 180px;
   justify-self: center;
@@ -156,7 +157,8 @@ small {
 .screen > a {
   justify-self: center;
 }
-.screen > a > img {
+.screen > a > img,
+.screen > a > video {
   width: auto;
   height: 180px;
   justify-self: center;
@@ -231,10 +233,6 @@ small {
 }
 .cppHover {
   opacity: 0;
-}
-.fa-arrow-left {
-  color: var(--primary);
-  padding: 0;
 }
 .screen > button {
   padding: 0;
@@ -319,6 +317,79 @@ small {
   background-position: center;
   background-size: cover;
 }
+.gameNav,
+.homeNav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.gameNav > * {
+  background: none; /* or background-color: transparent; */
+  border: none;
+  padding: 0; /* Optional: removes default inner spacing */
+  cursor: pointer; /* Optional: keeps the hand pointer on hover */
+  color: var(--background);
+  padding: 0 10px;
+}
+.homeNav {
+  padding-bottom: 10px;
+}
+.homeNav > * {
+  background: none; /* or background-color: transparent; */
+  border: none;
+  padding: 0; /* Optional: removes default inner spacing */
+  cursor: pointer; /* Optional: keeps the hand pointer on hover */
+  color: var(--text);
+  padding: 0 10px;
+}
+#email-button {
+  background: none; /* or background-color: transparent; */
+  border: none;
+  padding: 0; /* Optional: removes default inner spacing */
+  cursor: pointer; /* Optional: keeps the hand pointer on hover */
+  color: var(--text);
+}
+#email {
+  display: none;
+}
+.tooltip {
+  position: relative;
+  display: inline-block;
+}
+
+.tooltip .tooltiptext {
+  font-size: 1rem;
+  visibility: hidden;
+  width: 140px;
+  background-color: var(--accent);
+  color: #fff;
+  text-align: center;
+  border-radius: 6px;
+  padding: 5px;
+  position: absolute;
+  z-index: 1;
+  bottom: 150%;
+  left: 50%;
+  margin-left: -75px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.tooltip .tooltiptext::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -5px;
+  border-width: 5px;
+  border-style: solid;
+  border-color: var(--accent) transparent transparent transparent;
+}
+
+.tooltip:hover .tooltiptext {
+  visibility: visible;
+  opacity: 1;
+}
 button {
   cursor: pointer;
 }
@@ -357,11 +428,7 @@ button {
   align-items: center;
   justify-content: center;
   margin: 0px 2px;
-  cursor: pointer;
   border: 1px solid var(--accent);
-}
-.color:hover {
-  transform: scale(1.1);
 }
 
 /* 
@@ -569,13 +636,6 @@ video::cue {
   margin: 0;
   font-size: 0.75rem;
 }
-#copy-tooltip {
-  min-height: 1.2em;
-  text-align: center;
-}
-#copy-tooltip.visible {
-  padding: 4px 0;
-}
 .blog-footer {
   grid-area: bot;
   padding: 8px;
@@ -661,21 +721,23 @@ video::cue {
   padding: 0px 40px;
   gap: 40px;
 }
-.notebook,
-.planner {
+.notebooks > *:hover {
+  scale: 1.05;
+}
+.notebook {
   width: 183.75px;
   height: 238.75px;
   background-size: contain;
   background-repeat: no-repeat;
-  color: black;
+  color: var(--text);
   text-decoration: none;
   text-align: center;
 }
-.notebook {
-  background-image: url("notebook.jpeg");
+.notebook-cover {
+  width: 100%;
 }
-.planner {
-  background-image: url("planner.png");
+.notebook-name {
+
 }
 .planner-table {
   width: 80%;

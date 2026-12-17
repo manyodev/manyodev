@@ -334,24 +334,7 @@ window.onYouTubeIframeAPIReady = function () {
 };
 //
 
-function copyEmail() {
-  var copyText = document.getElementById("email");
-  copyText.select();
-  copyText.setSelectionRange(0, 99999);
-  navigator.clipboard.writeText(copyText.value);
-  var tooltip = document.getElementById("myTooltip");
-  tooltip.innerHTML = "Email copied to clipboard!";
-}
 
-function outFunc() {
-  var tooltip = document.getElementById("myTooltip");
-  tooltip.innerHTML = "Copy to clipboard";
-}
-const button = document.getElementById("emailBtn");
-
-if (button) {
-  button.addEventListener("click", copyEmail);
-}
 
 // When game is hovered, hover teckstack
 const hoverGame1 = document.querySelector("#game1");
@@ -565,3 +548,22 @@ document
 document
   .getElementById("toGame6Page1")
   ?.addEventListener("click", () => showGame6Page(1));
+//
+
+function copyEmail(){
+  var copyText = document.getElementById("email");
+  copyText.select();
+  copyText.setSelectionRange(0, 99999);
+  navigator.clipboard.writeText(copyText.value);           
+var tooltip = document.getElementById("myTooltip");
+  tooltip.innerHTML = "Email copied to clipboard!";
+}
+
+function outFunc() {
+  var tooltip = document.getElementById("myTooltip");
+  tooltip.innerHTML = "Copy to clipboard";
+}
+const emailBut = document.getElementById("email-button");  
+
+emailBut.addEventListener("click", copyEmail)
+                
